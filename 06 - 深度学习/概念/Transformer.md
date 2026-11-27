@@ -52,6 +52,8 @@ Transformer不等于一个自注意力算子。另须指定token表示、位置�
 
 ## 相关习题
 
+源码实践见 [[00 - 首页/教材归档/DS028 - minGPT|DS028：minGPT]]。其 `Block.forward` 使用前归一化，可与本页教材的后归一化公式逐项对照；这是配套阅读入口，未记为已完成训练。
+
 ```dataview
 TABLE WITHOUT ID file.link AS "习题", difficulty AS "难度", status AS "学习状态"
 FROM #exercise

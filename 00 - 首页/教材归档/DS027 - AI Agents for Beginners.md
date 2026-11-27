@@ -12,11 +12,11 @@ archive_status: source-audit-pending
 archived_chapters: []
 archived_exercise_count: 0
 author: Microsoft
-edition: "GitHub 英文课程，2026-11-21 核对版本 3bee2ddf"
+edition: "GitHub 英文课程，固定版本 3bee2ddf"
 source_commit: "3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e"
 location: "microsoft/ai-agents-for-beginners"
 url: "https://github.com/microsoft/ai-agents-for-beginners"
-checked: 2026-11-21
+checked: 2026-11-22
 created: 2026-11-21
 ---
 
@@ -24,7 +24,7 @@ created: 2026-11-21
 
 ## 文献信息
 
-微软维护的在线课程包括 18 节正课和 1 节环境配置。以下导读依据 2026-11-21 核对的英文版本，逐课链接固定到同一提交。[英文课程目录](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/README.md) · [简体中文入口](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/translations/zh-CN/README.md) · [官方学习指南](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/STUDY_GUIDE.md)
+微软维护的在线课程包括 18 节正课和 1 节环境配置。以下导读依据 2026-11-21 登记、2026-11-22 复核的英文版本，逐课链接固定到同一提交。[英文课程目录](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/README.md) · [简体中文入口](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/translations/zh-CN/README.md) · [官方学习指南](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/STUDY_GUIDE.md)
 
 ## 与 AI 工程学习路线的关系
 
@@ -44,11 +44,11 @@ created: 2026-11-21
 
 ### 第 00 课 课程环境配置
 
-课程用 Jupyter 笔记本演示智能体。按第一个要跑的示例确定依赖：使用云端时，项目端点决定连接哪个项目，部署名决定调用哪个模型，身份凭据决定能访问什么。第 5、16 课用到的 Azure AI Search 有单独的配置说明，本机推理则有 Foundry Local 路线。
+课程用 Jupyter 笔记本演示智能体。按第一个要跑的示例确定依赖：使用云端时，项目端点决定连接哪个项目，部署名决定调用哪个模型，身份凭据决定能访问什么。第 5、16 课默认使用内存知识库，Azure AI Search 是可选扩展；第 16 课笔记本接入真实搜索索引时，须同时配置服务端点和 API 密钥，单独完成角色访问控制（role-based access control，RBAC）配置不会让该示例自动改用免密认证。内存知识库只省去搜索服务，云端模型仍需相应配置；本机推理则有 Foundry Local 路线。
 
 - [ ] 如果笔记本能打开却无法调用模型，怎样区分解释器、身份和部署配置这三类问题？
 
-原文《Course Setup》 · [Running the Code](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#running-the-code)
+原文《Course Setup》 · [Running the Code](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#running-the-code) · [Azure AI Search 可选配置与认证限制](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#optional-setup-azure-ai-search-lessons-5-and-16)
 
 ### 第 01 课 智能体与适用场景
 
@@ -188,7 +188,7 @@ created: 2026-11-21
 
 ### 第 18 课 用签名回执审计工具调用
 
-密码学回执（cryptographic receipt）把工具调用的关键字段与签名绑定。验证者使用独立取得的可信公钥检验记录，连续回执中的前序摘要还可用于检查所给链条的顺序。动作是否符合用户意图、所引政策是否真正执行，仍需相应业务证据。
+密码学回执（cryptographic receipt）把工具调用的关键字段与签名绑定。验证者使用独立取得的可信公钥检验记录，连续回执中的前序摘要还可用于检查所给链条的顺序。逐条验签、验证相邻链接与证明记录完整是三项不同检查；有效前缀仍可通过示例验链，发现删尾还需独立固定的链头或可信检查点。动作是否符合用户意图、所引政策是否真正执行，仍需相应业务证据。原课部分自测答案与这些边界不一致，见 [[#来源问题与边界]]。
 
 - [ ] 一张签名有效的预订回执能支持哪些判断？若用户对预订金额提出异议，还需核对什么？
 
@@ -214,7 +214,17 @@ created: 2026-11-21
 
 英文目录与单课标题有时不同。第 03 课的目录强调设计模式，正文从设计原则讲起。第 13 课在目录中写作 *Managing Agentic Memory*，正文题为 *Memory for AI Agents*。第 18 课的目录标题是 *Securing AI Agents*，正文聚焦密码学回执。导读采用正文标题，保留各课原始定位。[课程总目录](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/README.md)
 
-已核对第 00–18 课的英文正文小节、列出的测验题号和配套材料入口。中文概括和自检问题为本库编写。笔记本、云端部署和浏览器示例均未在本轮运行，译文、视频和代码实现未逐项复核。
+### 第 18 课原答案与证明边界
+
+- **删除中间回执。** 原课 [Knowledge Check 第 4 题](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/18-securing-ai-agents/README.md#knowledge-check) 的答案声称删除后所有后续回执都失效，且须全部重新签名。这里需保留并指出原答案的过度概括：删除不会改变存留回执的已签名字节，因而这些回执仍可独立验签；直接断开的是缺项后第一条回执的前驱链接。笔记本 `verify_chain` 还要求序号等于从 0 起的列表下标，因此后续序号检查会失败。这些失败不等于所有后续数字签名失效。
+- **截尾与完整性。** [配套笔记本 Section 3](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/18-securing-ai-agents/code_samples/18-signed-receipts.ipynb) 的 `verify_chain` 只检查提供的序列，不接收外部预期链头或总数；删去末尾后，有效前缀仍可通过。发现截尾须结合独立固定的链头、可信检查点或经过认证的完整记录集合。同课 [Hash chaining 正文](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/18-securing-ai-agents/README.md#what-is-a-cryptographic-receipt) 及 [What Receipts Prove](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/18-securing-ai-agents/README.md#what-receipts-prove-and-what-they-do-not) 已作这一限定，不能用自测答案覆盖正文边界。
+- **哈希、保密与时间。** 第 3 题答案把哈希概括为保持内容私密，拓展挑战 2 又将拼接摘要描述为可证明两份回执在签名时存在。本库独立补充：摘要不是加密，候选内容少时仍可能被枚举；仅持有第三份回执和一个摘要，也不足以向他人验证其中包含哪两份回执，需提供相应内容或验证证据。签名中携带的时间仍只是签名方声明，真实时间须有独立见证。这些限定与原课结论区分记录，不静默改写原题。[原拓展任务](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/18-securing-ai-agents/README.md#practice-exercise)
+
+## 已核对位置
+
+2026-11-22 复核第 00–18 课导读所引英文小节、5 课的 28 道编号自测、学习指南的 7 个自检问题及所列作业入口；检查固定版本文件和标题定位均可读取。另静态核对第 00 课可选搜索配置及第 18 课回执签名、验链逻辑与原答案的内部差异。入口存在检查不代表全部代码实现已复核。
+
+中文概括、自检问题与上述独立补充由本库编写。笔记本、云端部署和浏览器示例均未在本轮运行，译文、视频和其余代码实现未逐项复核。来源状态保持 `partially-verified`；课程导读、习题独立归档与个人学习分别计数。
 
 ## 学习与阅读
 
