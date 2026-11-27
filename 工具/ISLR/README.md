@@ -18,7 +18,7 @@
 | 2.9 Auto | 397 行中去除 5 行马力缺失，剩 392 行；删除其中第 10–85 行后剩 316 行 | [[04 - 统计学习/习题/习题 ML087 - Auto数据的缺失处理与探索\|题解与图]]、[[工具/ISLR/运行结果/2026-11-27/第2章/2.9/Auto.csv\|官网 CSV 快照]]、[[工具/ISLR/运行结果/2026-11-27/第2章/2.9/full-summary.csv\|全样本统计]]、[[工具/ISLR/运行结果/2026-11-27/第2章/2.9/trimmed-summary.csv\|子集统计]] |
 | 2.10 Boston | 教材包内的 506 行、13 列。35 条记录与查尔斯河相邻，生师比中位数 19.05 | [[04 - 统计学习/习题/习题 ML088 - Boston住房数据的探索\|题解与图]]、[[工具/ISLR/运行结果/2026-11-27/第2章/2.10/analysis-data.csv\|分析快照]]、[[工具/ISLR/运行结果/2026-11-27/第2章/2.10/counts.csv\|计数与中位数]] |
 
-两份官网文件的 SHA-256 如下。
+输入文件的 SHA-256 如下。
 
 - `College.csv`：`2e0fc3694a11d0af4d17281f4f83e403684b70874ccaf8d02474c5d1966edf38`。
 - `Auto.csv`：`f18f888d4c86d6aedd70430c526478fd8ec0ea9d831c08e79c816344c31ac30d`。
@@ -33,7 +33,7 @@ Rscript --vanilla '工具/ISLR/islr_ch2_auto_boston.R' \
   '工具/ISLR/运行结果/2026-11-27/第2章/2.9/Auto.csv' 'tmp/islr-2.9-2.10-reproduction'
 ```
 
-两份 R 脚本执行描述性探索，未使用随机抽样。College 行名通过控制台表头与前六行核验，交互式 `View()` 窗口未实测。[[工具/ISLR/运行结果/2026-11-27/第2章/2.8/session-info.txt|College 环境]]、[[工具/ISLR/运行结果/2026-11-27/第2章/auto-boston-session.txt|Auto、Boston 环境及数据核验]]
+两份 R 脚本执行描述性探索，未使用随机抽样。用归档的输入复跑最终版脚本，对比 30 份生成文件，含 7 幅图，各文件的 SHA-256 均与归档结果一致。College 行名通过控制台表头与前六行核验，交互式 `View()` 窗口未实测。[[工具/ISLR/运行结果/2026-11-27/第2章/2.8/session-info.txt|College 环境]]、[[工具/ISLR/运行结果/2026-11-27/第2章/auto-boston-session.txt|Auto、Boston 环境及数据核验]]
 
 第 2.3 题的五曲线图用确定性示意函数绘制。[[工具/ISLR/plot_exercise_2_3.py|绘图脚本]]、[[附件/习题图/ISLR-2.3-偏差方差五曲线.png|五条曲线]]
 
