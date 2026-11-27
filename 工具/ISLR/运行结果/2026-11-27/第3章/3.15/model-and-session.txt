@@ -1,0 +1,53 @@
+
+Call:
+lm(formula = crim ~ ., data = Boston)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-8.534 -2.248 -0.348  1.087 73.923 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 13.7783938  7.0818258   1.946 0.052271 .  
+zn           0.0457100  0.0187903   2.433 0.015344 *  
+indus       -0.0583501  0.0836351  -0.698 0.485709    
+chas        -0.8253776  1.1833963  -0.697 0.485841    
+nox         -9.9575865  5.2898242  -1.882 0.060370 .  
+rm           0.6289107  0.6070924   1.036 0.300738    
+age         -0.0008483  0.0179482  -0.047 0.962323    
+dis         -1.0122467  0.2824676  -3.584 0.000373 ***
+rad          0.6124653  0.0875358   6.997 8.59e-12 ***
+tax         -0.0037756  0.0051723  -0.730 0.465757    
+ptratio     -0.3040728  0.1863598  -1.632 0.103393    
+lstat        0.1388006  0.0757213   1.833 0.067398 .  
+medv        -0.2200564  0.0598240  -3.678 0.000261 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 6.46 on 493 degrees of freedom
+Multiple R-squared:  0.4493,	Adjusted R-squared:  0.4359 
+F-statistic: 33.52 on 12 and 493 DF,  p-value: < 2.2e-16
+
+ISLR2 version: 1.3.2
+R version 4.5.2 (2025-10-31)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 20.04.6 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3;  LAPACK version 3.9.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Asia/Shanghai
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.2 tools_4.5.2   

@@ -1,0 +1,7 @@
+Analysis of Variance Table
+
+Model 1: Sales ~ Price + US
+Model 2: Sales ~ Price + Urban + US
+  Res.Df    RSS Df Sum of Sq      F Pr(>F)
+1    397 2420.9                           
+2    396 2420.8  1   0.03979 0.0065 0.9357

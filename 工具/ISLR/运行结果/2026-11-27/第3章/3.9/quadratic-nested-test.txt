@@ -1,0 +1,11 @@
+Analysis of Variance Table
+
+Model 1: mpg ~ cylinders + displacement + horsepower + weight + acceleration + 
+    year + origin
+Model 2: mpg ~ cylinders + displacement + horsepower + weight + acceleration + 
+    year + origin + I(horsepower^2)
+  Res.Df    RSS Df Sum of Sq      F    Pr(>F)    
+1    384 4252.2                                  
+2    383 3448.4  1    803.84 89.281 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1

@@ -1,10 +1,10 @@
 # ISLR 习题的运行说明
 
-本目录记录 ISLR 第 2 章三道应用题和第 6 章四道应用题的独立脚本及实际结果。
+本目录记录 ISLR 第 2、3、6 章共 15 道应用题的独立脚本及实际结果。
 
 ## 来源与题目
 
-- [[00 - 首页/教材归档/DS013 - Introduction to Statistical Learning R#习题归档|ISLR 台账]]收录第 2 章和第 6 章的分章对账与题号索引。
+- [[00 - 首页/教材归档/DS013 - Introduction to Statistical Learning R#习题归档|ISLR 台账]]收录分章对账与题号索引。
 - [[00 - 首页/教材归档/DS014 - The Elements of Statistical Learning#习题归档|ESL 台账]]：弹性网络补充题 3.30，来源与 ISLR 分开。
 - [[04 - 统计学习/习题/习题 ML010 - 多项式变量选择与Lasso模拟|ML010／6.8]]、[[04 - 统计学习/习题/习题 ML011 - College数据的正则化与降维回归|ML011／6.9]]、[[04 - 统计学习/习题/习题 ML012 - Boston数据的回归方法比较|ML012／6.11]] 的正文包含实际结果与解释。
 
@@ -36,6 +36,31 @@ Rscript --vanilla '工具/ISLR/islr_ch2_auto_boston.R' \
 两份 R 脚本执行描述性探索，未使用随机抽样。用归档的输入复跑最终版脚本，对比 30 份生成文件，含 7 幅图，各文件的 SHA-256 均与归档结果一致。College 行名通过控制台表头与前六行核验，交互式 `View()` 窗口未实测。[[工具/ISLR/运行结果/2026-11-27/第2章/2.8/session-info.txt|College 环境]]、[[工具/ISLR/运行结果/2026-11-27/第2章/auto-boston-session.txt|Auto、Boston 环境及数据核验]]
 
 第 2.3 题的五曲线图用确定性示意函数绘制。[[工具/ISLR/plot_exercise_2_3.py|绘图脚本]]、[[附件/习题图/ISLR-2.3-偏差方差五曲线.png|五条曲线]]
+
+## 第 3 章应用题
+
+2026-11-27 在 WSL Ubuntu 20.04.6、R 4.5.2 中运行。`Auto`、`Carseats` 与 `Boston` 均使用官方包 `ISLR2` 1.3-2（R 显示 1.3.2）。`Auto` 和 `Boston` 对应第 2 章已登记的同版输入快照，`Carseats` 的 400 行另随 3.10 保存。3.11–3.14 使用基础 R；按题设固定 `set.seed(1)`，随机数算法见环境文件。[[工具/ISLR/运行结果/2026-11-27/第3章/simulation-session-info.txt|模拟运行环境]]、[[工具/ISLR/运行结果/2026-11-27/第2章/2.9/analysis-data.csv|Auto 快照]]、[[工具/ISLR/运行结果/2026-11-27/第2章/2.10/analysis-data.csv|Boston 快照]]
+
+| 题目 | 实跑内容 | 结果入口 |
+| --- | --- | --- |
+| 3.8 | Auto 一元回归、两类 95% 区间与残差诊断 | [[工具/ISLR/运行结果/2026-11-27/第3章/3.8/prediction-at-98.csv\|98 马力处预测与区间]] |
+| 3.9 | Auto 多元回归、相关矩阵、交互作用与变换比较 | [[工具/ISLR/运行结果/2026-11-27/第3章/3.9/interaction-comparison.csv\|交互模型]]、[[工具/ISLR/运行结果/2026-11-27/第3章/3.9/transformation-comparison.csv\|变换模型]] |
+| 3.10 | Carseats 定性预测变量、精简模型、区间与诊断 | [[工具/ISLR/运行结果/2026-11-27/第3章/3.10/Carseats.csv\|输入快照]]、[[工具/ISLR/运行结果/2026-11-27/第3章/3.10/model-comparison.csv\|模型比较]] |
+| 3.11 | 两方向回归的 $t$ 统计量与推导式核对 | [[工具/ISLR/运行结果/2026-11-27/第3章/3.11/slope-tests.csv\|回归检验]] |
+| 3.12 | 无截距斜率相等和不相等的两个构造 | [[工具/ISLR/运行结果/2026-11-27/第3章/3.12/slope-comparison.csv\|斜率对照]] |
+| 3.13 | 不同噪声水平下的估计、区间和二次项检验 | [[工具/ISLR/运行结果/2026-11-27/第3章/3.13/coefficients-and-intervals.csv\|三种噪声的结果]] |
+| 3.14 | 共线性、一个误测点及添加前后的诊断 | [[工具/ISLR/运行结果/2026-11-27/第3章/3.14/fit-comparison.csv\|拟合对照]]、[[工具/ISLR/运行结果/2026-11-27/第3章/3.14/added-point.csv\|误测点诊断]] |
+| 3.15 | Boston 边际与多元斜率、三次模型嵌套检验 | [[工具/ISLR/运行结果/2026-11-27/第3章/3.15/coefficient-comparison.csv\|斜率与检验]]、[[工具/ISLR/运行结果/2026-11-27/第3章/3.15/nonlinearity-tests.csv\|非线性检验]] |
+
+在 WSL 中进入库根目录并确保 R 可载入同版 `ISLR2`，将复现输出放在项目已忽略的目录。实际生成的图可从相应题解查看。[[00 - 首页/教材归档/DS013 - Introduction to Statistical Learning R#第 3 章归档对账|题号与题解索引]]
+
+```sh
+Rscript --vanilla '工具/ISLR/islr_ch3_auto_carseats.R' '__pycache__/islr-3.8-3.10-reproduction'
+Rscript --vanilla '工具/ISLR/islr_ch3_simulation.R' '__pycache__/islr-3.11-3.14-reproduction'
+Rscript --vanilla '工具/ISLR/islr_exercise_3_15.R' '__pycache__/islr-3.15-reproduction'
+```
+
+复跑最终版脚本后，逐文件核对了 53 份生成文件，包含 10 幅图，各自的 SHA-256 一致。结果描述所用样本和模拟设定。应用题中的常规 $t$ 与 $F$ 检验依赖各自模型的误差假设，模型扩展和残差诊断的解释见各题解。
 
 ## 6.8、6.9、6.11 的 R 运行环境与版本
 
